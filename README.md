@@ -24,6 +24,7 @@ bash run_all.sh            # uses data/pairs.csv; REBUILD=1 bash run_all.sh rebu
 | `code/build_pairs.py` | builds `data/pairs.csv` from cvelistV5 and the NVD mirror |
 | `code/analyze.py` | CNA typing, data checks, crossings, H1, H2, placebo contrast, robustness, metric divergence |
 | `code/figures.py` | Fig. 1 and Fig. 2 |
+| `code/coverage.py` | coverage checks of Section 2.1 (needs the raw repositories) → `results/coverage.json` |
 | `data/pairs.csv` | 61,394 version-matched pairs (before the score/vector consistency filter) |
 | `data/pairs_typed.csv` | the same with CNA group and recomputed scores |
 | `results/results.json` | every number reported in the paper |

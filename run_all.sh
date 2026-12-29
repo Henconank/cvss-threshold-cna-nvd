@@ -16,4 +16,5 @@ fi
 fetch https://github.com/CVEProject/cve-website b90954fbfe411b60e8c5905188bb36808cb344fe cve-website
 python3 code/analyze.py data results raw
 python3 code/figures.py results figures
+[ -d raw/cvelistV5 ] && [ -d raw/nvd ] && python3 code/coverage.py raw results || true
 echo "Done: results/results.json, figures/"

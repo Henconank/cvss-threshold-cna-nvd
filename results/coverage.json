@@ -1,0 +1,12 @@
+{
+ "cna_and_nvd_any_shared_version": 61515,
+ "shared_versions": {
+  "3.0": 1807,
+  "3.1": 59587,
+  "2.0": 123,
+  "4.0": 4
+ },
+ "shared_only_v2_or_v4": 121,
+ "nvd_internal_primary_secondary_shared": 79651,
+ "nvd_internal_with_cisa_adp_secondary": 18516
+}
