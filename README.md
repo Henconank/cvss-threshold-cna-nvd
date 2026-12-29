@@ -28,11 +28,19 @@ bash run_all.sh            # uses data/pairs.csv; REBUILD=1 bash run_all.sh rebu
 | `data/pairs.csv` | 61,394 version-matched pairs (before the score/vector consistency filter) |
 | `data/pairs_typed.csv` | the same with CNA group and recomputed scores |
 | `results/results.json` | every number reported in the paper |
+| `results/coverage.json` | coverage checks of Section 2.1 |
 | `results/check_sample_30.csv` | random sample of 30 pairs (seed 2026) with NVD links for manual inspection |
 | `figures/` | figures of the paper |
 
 ## Notes on ethics
 Results describe observed divergence between two scoring sources, not intent. Individual CNAs are reported only with at least 100 crossing pairs and a Wilson confidence interval (`results.json → per_cna`).
 
-## Licences
-Code: MIT. Data are derived from CVE records (CVE Program terms of use) and NVD records (NIST); check those terms before reuse.
+## Licences and data terms (checked 29.12.2026)
+- **Code:** MIT (`LICENSE`).
+- **CVE records** (cvelistV5): used under the [CVE Program Terms of Use](https://www.cve.org/Legal/TermsOfUse); CVE content © The MITRE Corporation. The cvelistV5 README states that its content may be searched, downloaded and used per these terms.
+- **NVD data** (mirror `fkie-cad/nvd-json-data-feeds`, which ships `LICENSES/nvd-tou.md` and `LICENSES/cve-tou.md`): used under the [NVD Terms of Use](https://nvd.nist.gov/developers/terms-of-use). *This product uses data from the NVD API but is not endorsed or certified by the NVD.*
+- **CNA list** (`CVEProject/cve-website`, `CNAsList.json`): public page data of the CVE Program, same terms of use.
+- **Python packages:** pandas, numpy, scipy, statsmodels, matplotlib (BSD-style licences); `cvss` 3.6 (LGPLv3+), used unmodified as a library.
+
+## References
+`references.bib` — all 41 references of the article in BibTeX (importable into Zotero), in citation order.

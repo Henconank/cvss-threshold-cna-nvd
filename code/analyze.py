@@ -221,3 +221,10 @@ for g in ['vendor', 'third_party', 'mixed']:
 R['placebo_contrast'] = PC
 json.dump(R, open(f'{RES}/results.json', 'w'), indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
 print(json.dumps(PC, indent=1))
+
+# ---- Holm correction over the 12 exact McNemar symmetry tests (3 groups x 4 cut-offs)
+sym = [(g, t, R['crossing'][g][t]['p_symmetry']) for g in ['vendor', 'third_party', 'mixed'] for t in ['6.0', '7.0', '8.0', '9.0']]
+adj = multipletests([p for _, _, p in sym], method='holm')[1]
+R['symmetry_holm'] = {f'{g}@{t}': float(a) for (g, t, _), a in zip(sym, adj)}
+json.dump(R, open(f'{RES}/results.json', 'w'), indent=1, default=lambda o: o.item() if hasattr(o, 'item') else str(o))
+print(json.dumps(R['symmetry_holm'], indent=1))
